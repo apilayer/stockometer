@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  
+  basePath: "/devtools/stockometer",
+  assetPrefix: "/devtools/stockometer",
+  
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "img.logo.dev" },
