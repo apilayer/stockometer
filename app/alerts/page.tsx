@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/site";
 import { fetchLatestEod, type EodRecord } from "@/lib/marketstack";
 import { TRACKED_SYMBOLS } from "@/lib/stocks";
 import { LiveRefresh } from "@/components/live-refresh";
@@ -10,6 +11,7 @@ const AlertsDashboard = dynamic(
 export const revalidate = 65;
 
 export const metadata = {
+  alternates: { canonical: canonicalUrl("/alerts") },
   title: "Price Alerts — StockoMeter",
   description:
     "Set price alerts for any tracked stock. Get browser notifications when your target price is hit. No sign-up required.",

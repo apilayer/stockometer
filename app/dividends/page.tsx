@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/site";
 import Link from "next/link";
 import { fetchLatestEod, type EodRecord } from "@/lib/marketstack";
 import { TRACKED_SYMBOLS, STOCKS_BY_SYMBOL } from "@/lib/stocks";
@@ -10,6 +11,7 @@ import { LiveRefresh } from "@/components/live-refresh";
 export const revalidate = 65;
 
 export const metadata = {
+  alternates: { canonical: canonicalUrl("/dividends") },
   title: "Dividend Calendar — StockoMeter",
   description:
     "See dividend yields, annual payouts, and estimated ex-dividend dates for 38 US stocks. Find the best dividend stocks to buy.",

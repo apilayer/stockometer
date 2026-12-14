@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/site";
 import { fetchLatestEod, type EodRecord } from "@/lib/marketstack";
 import { TRACKED_SYMBOLS } from "@/lib/stocks";
 import { aggregateBySector } from "@/lib/aggregations";
@@ -9,6 +10,7 @@ import { LiveRefresh } from "@/components/live-refresh";
 export const revalidate = 65;
 
 export const metadata = {
+  alternates: { canonical: canonicalUrl("/sectors") },
   title: "Sectors — StockoMeter",
 };
 

@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fetchEodHistory, fetchLatestEod } from "@/lib/marketstack";
@@ -22,6 +23,15 @@ import { StockSidebar } from "@/components/stock-sidebar";
 import { AddToPortfolioButton } from "@/components/add-to-portfolio-button";
 
 export const revalidate = 3600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ symbol: string }>;
+}) {
+  const { symbol } = await params;
+  return { alternates: { canonical: canonicalUrl(`/stock/${symbol.toUpperCase()}`) } };
+}
 
 export default async function StockPage({
   params,

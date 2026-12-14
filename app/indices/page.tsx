@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/site";
 import Link from "next/link";
 import { fetchLatestEod, type EodRecord } from "@/lib/marketstack";
 import { TRACKED_SYMBOLS } from "@/lib/stocks";
@@ -10,6 +11,7 @@ import { LiveRefresh } from "@/components/live-refresh";
 export const revalidate = 65;
 
 export const metadata = {
+  alternates: { canonical: canonicalUrl("/indices") },
   title: "Indices — StockoMeter",
 };
 

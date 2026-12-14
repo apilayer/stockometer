@@ -1,27 +1,27 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
+import { assetPath } from "@/lib/assets";
 import { BROKERS, type Broker } from "@/lib/brokers";
+import { LOCAL_LOGOS } from "@/lib/logos";
 
 function BrokerLogo({ broker, size = 36 }: { broker: Broker; size?: number }) {
   const [errored, setErrored] = useState(false);
-  const token = process.env.NEXT_PUBLIC_LOGO_DEV_TOKEN;
 
-  if (!errored) {
-    const src = token
-      ? `https://img.logo.dev/${broker.domain}?token=${token}&size=200&format=png&retina=true`
-      : `https://icons.duckduckgo.com/ip3/${broker.domain}.ico`;
+  if (!errored && LOCAL_LOGOS.has(broker.domain)) {
     return (
       <div
         className="grid shrink-0 place-items-center overflow-hidden rounded-xl bg-white"
         style={{ width: size, height: size }}
       >
-        <Image
-          src={src}
+        {/* eslint-disable-next-line @next/next/no-img-element -- small static file, no optimisation needed */}
+        <img
+          src={assetPath(`/logos/${broker.domain}.png`)}
           alt={`${broker.name} logo`}
           width={size}
           height={size}
+          loading="lazy"
+          decoding="async"
           onError={() => setErrored(true)}
           className="h-full w-full rounded-xl object-contain"
         />

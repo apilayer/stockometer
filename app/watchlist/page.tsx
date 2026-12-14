@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/site";
 import { fetchLatestEod, type EodRecord } from "@/lib/marketstack";
 import { TRACKED_SYMBOLS } from "@/lib/stocks";
 import { ErrorBanner } from "@/components/error-banner";
@@ -7,6 +8,8 @@ import { LiveRefresh } from "@/components/live-refresh";
 export const revalidate = 65;
 
 export const metadata = {
+  alternates: { canonical: canonicalUrl("/watchlist") },
+  robots: { index: false, follow: true },
   title: "Watchlist — StockoMeter",
 };
 

@@ -7,7 +7,7 @@
  */
 
 const SIGNUP_URL =
-  "https://apilayer.com/products/marketstack/?utm_source=stockometer_devtools&utm_medium=internal&utm_campaign=featured_section";
+  "https://apilayer.com/products/marketstack/";
 
 type Faq = { q: string; a: string };
 

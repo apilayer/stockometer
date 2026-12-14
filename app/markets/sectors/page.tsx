@@ -1,3 +1,5 @@
+import { canonicalUrl } from "@/lib/site";
+import Link from "next/link";
 import { fetchLatestEod, type EodRecord } from "@/lib/marketstack";
 import { TRACKED_SYMBOLS } from "@/lib/stocks";
 import { aggregateBySector } from "@/lib/aggregations";
@@ -10,6 +12,7 @@ import { LiveRefresh } from "@/components/live-refresh";
 export const revalidate = 65;
 
 export const metadata = {
+  alternates: { canonical: canonicalUrl("/markets/sectors") },
   title: "Sectors — StockoMeter",
 };
 
@@ -85,7 +88,7 @@ function Heatmap({ records }: { records: EodRecord[] }) {
               ? `rgba(46, 189, 133, ${0.15 + intensity * 0.55})`
               : `rgba(246, 70, 93, ${0.15 + intensity * 0.55})`;
           return (
-            <a
+            <Link
               key={t.symbol}
               href={`/stock/${t.symbol}`}
               className="rounded-md p-3 transition-transform hover:scale-[1.03]"
@@ -96,7 +99,7 @@ function Heatmap({ records }: { records: EodRecord[] }) {
                 {t.change >= 0 ? "+" : ""}
                 {t.change.toFixed(2)}%
               </div>
-            </a>
+            </Link>
           );
         })}
       </div>

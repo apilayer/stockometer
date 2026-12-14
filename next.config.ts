@@ -12,13 +12,6 @@ import { BASE_PATH } from "./lib/basePath";
 const nextConfig: NextConfig = {
   basePath: BASE_PATH,
   poweredByHeader: false,
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "img.logo.dev" },
-      { protocol: "https", hostname: "icons.duckduckgo.com" },
-      { protocol: "https", hostname: "www.google.com" },
-    ],
-  },
   async headers() {
     return [
       {

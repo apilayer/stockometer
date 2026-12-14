@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/site";
 import { fetchLatestEod, type EodRecord } from "@/lib/marketstack";
 import { TRACKED_SYMBOLS } from "@/lib/stocks";
 import { ErrorBanner } from "@/components/error-banner";
@@ -10,6 +11,7 @@ const PortfolioDashboard = dynamic(
 export const revalidate = 65;
 
 export const metadata = {
+  alternates: { canonical: canonicalUrl("/portfolio") },
   title: "Portfolio Tracker — StockoMeter",
   description:
     "Track your stock portfolio in real time. Login-free, stored in your browser. Add holdings, see total value, daily P&L, and allocation.",

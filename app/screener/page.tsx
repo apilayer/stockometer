@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/site";
 import Link from "next/link";
 import { fetchLatestEod, type EodRecord } from "@/lib/marketstack";
 import {
@@ -152,6 +153,7 @@ export async function generateMetadata({
 
   return {
     title,
+    alternates: { canonical: canonicalUrl("/screener") },
     description:
       "Filter US stocks by sector, price, volume, day change and more. Every filter combination is a shareable URL.",
   };

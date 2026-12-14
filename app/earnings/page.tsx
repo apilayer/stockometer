@@ -1,9 +1,11 @@
+import { canonicalUrl } from "@/lib/site";
 import Link from "next/link";
 import { STOCKS_BY_SYMBOL } from "@/lib/stocks";
 import { getUpcomingEarnings, getEarningsForMonth, type EarningsDate } from "@/lib/earnings";
 import { TickerIcon } from "@/components/ticker-icon";
 
 export const metadata = {
+  alternates: { canonical: canonicalUrl("/earnings") },
   title: "Earnings Calendar — StockoMeter",
   description:
     "Estimated earnings dates for major US stocks. See which companies report this month and plan your trading around earnings season.",

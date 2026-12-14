@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/site";
 import { fetchTopStocks, type EodRecord } from "@/lib/marketstack";
 import { MarketStatsBar } from "@/components/market-stats-bar";
 import { ErrorBanner } from "@/components/error-banner";
@@ -9,6 +10,7 @@ export const revalidate = 65;
 const BROWSE_SIZE = Number(process.env.STOCKOMETER_STOCKS_PAGE_SIZE ?? 250);
 
 export const metadata = {
+  alternates: { canonical: canonicalUrl("/stocks") },
   title: "Stocks — StockoMeter",
 };
 

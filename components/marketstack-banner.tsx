@@ -13,7 +13,7 @@
 
 import { assetPath } from "@/lib/assets";
 
-const SIGNUP_URL = "https://apilayer.com/products/marketstack/?utm_source=stockometer_devtools&utm_medium=internal&utm_campaign=featured_section";
+const SIGNUP_URL = "https://apilayer.com/products/marketstack/";
 const BACKDROP =
   "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=800&auto=format&fit=crop";
 

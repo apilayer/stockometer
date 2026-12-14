@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/site";
 import Link from "next/link";
 import { fetchEodHistory, type EodRecord } from "@/lib/marketstack";
 import { STOCKS_BY_SYMBOL } from "@/lib/stocks";
@@ -48,6 +49,7 @@ export async function generateMetadata({
   return {
     title: `${headline} comparison — StockoMeter`,
     description: `Side-by-side comparison of ${headline}: price, day change, 90-day return, volume.`,
+    alternates: { canonical: canonicalUrl(`/compare/${raw}`) },
   };
 }
 

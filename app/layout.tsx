@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     "stock price history",
     "marketstack",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
     url: SITE_URL,
@@ -116,7 +116,7 @@ export default function RootLayout({
             </div>
             <div className="flex items-center gap-4">
               <a
-                href="https://apilayer.com/products/marketstack/?utm_source=stockometer_devtools&utm_medium=internal&utm_campaign=featured_section"
+                href="https://apilayer.com/products/marketstack/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-(--color-brand)"

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { fetchLatestEod } from "@/lib/marketstack";
 import { STOCKS_BY_SYMBOL } from "@/lib/stocks";
 import { changePercent } from "@/lib/format";
+import { SITE_URL } from "@/lib/site";
 
 export async function GET(
   req: NextRequest,
@@ -129,7 +130,7 @@ export async function GET(
     </div>
     <div class="bottom">
       <span class="vol">Vol: ${volStr}</span>
-      <a class="link" href="/stock/${symbol}" target="_blank" rel="noopener noreferrer">
+      <a class="link" href="${SITE_URL}/stock/${symbol}" target="_blank" rel="noopener noreferrer">
         StockoMeter →
       </a>
     </div>

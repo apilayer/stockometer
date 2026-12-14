@@ -1,6 +1,9 @@
+import { canonicalUrl } from "@/lib/site";
+import Link from "next/link";
 import { ComparePicker } from "@/components/compare-picker";
 
 export const metadata = {
+  alternates: { canonical: canonicalUrl("/compare") },
   title: "Compare Stocks — StockoMeter",
   description:
     "Compare any two or more stocks side by side: price, change, volume, 90-day performance.",
@@ -25,13 +28,13 @@ export default function ComparePage() {
         <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 text-sm">
           {QUICK_PAIRS.map((p) => (
             <li key={p.href}>
-              <a
+              <Link
                 href={p.href}
                 className="flex items-center justify-between rounded-lg border border-(--color-border) bg-(--color-bg) px-3 py-2 transition-colors hover:border-(--color-brand) hover:text-(--color-brand)"
               >
                 <span className="font-medium">{p.label}</span>
                 <span className="text-(--color-text-muted)">→</span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

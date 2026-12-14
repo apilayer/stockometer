@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fetchLatestEod, type EodRecord } from "@/lib/marketstack";
@@ -74,6 +75,7 @@ export async function generateMetadata({
   return {
     title: `${cfg.title} — StockoMeter`,
     description: cfg.description,
+    alternates: { canonical: canonicalUrl(`/movers/${category}`) },
   };
 }
 

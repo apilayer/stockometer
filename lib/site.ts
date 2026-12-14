@@ -19,3 +19,8 @@ export const SITE = {
 } as const;
 
 export const SITE_URL = `${SITE.origin}${SITE.publicPath}`;
+
+/** Absolute canonical URL for a page of the tool: the clean URL, no trailing slash, no query string. */
+export function canonicalUrl(path = ""): string {
+  return `${SITE_URL}${path}`;
+}
