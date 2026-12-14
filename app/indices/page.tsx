@@ -12,7 +12,7 @@ export const revalidate = 65;
 
 export const metadata = {
   alternates: { canonical: canonicalUrl("/indices") },
-  title: "Indices — StockoMeter",
+  title: "Indices",
 };
 
 type Index = {

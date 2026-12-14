@@ -47,7 +47,7 @@ export async function generateMetadata({
       ? `${symbols[0]} vs ${symbols[1]}`
       : symbols.join(" vs ");
   return {
-    title: `${headline} comparison — StockoMeter`,
+    title: `${headline} comparison`,
     description: `Side-by-side comparison of ${headline}: price, day change, 90-day return, volume.`,
     alternates: { canonical: canonicalUrl(`/compare/${raw}`) },
   };

@@ -70,10 +70,10 @@ export async function generateMetadata({
   params: Promise<{ category: string }>;
 }) {
   const { category } = await params;
-  if (!isCategory(category)) return { title: "Movers — StockoMeter" };
+  if (!isCategory(category)) return { title: "Movers" };
   const cfg = CONFIG[category];
   return {
-    title: `${cfg.title} — StockoMeter`,
+    title: `${cfg.title}`,
     description: cfg.description,
     alternates: { canonical: canonicalUrl(`/movers/${category}`) },
   };

@@ -14,7 +14,7 @@ export const SITE = {
   publicPath: BASE_PATH || DEFAULT_PATH,
   tagline: "Live stock prices, movers and market data",
   description:
-    "Track live stock prices, top gainers and losers, trading volume, indices, sectors and price history across thousands of tickers in one fast dashboard. Free, no sign-up, powered by the Marketstack API.",
+    "Live stock prices, top gainers and losers, indices, sectors and price history for thousands of tickers. A free stock market dashboard, powered by Marketstack.",
   locale: "en_US",
 } as const;
 

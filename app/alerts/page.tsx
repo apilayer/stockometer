@@ -12,7 +12,7 @@ export const revalidate = 65;
 
 export const metadata = {
   alternates: { canonical: canonicalUrl("/alerts") },
-  title: "Price Alerts — StockoMeter",
+  title: "Price Alerts",
   description:
     "Set price alerts for any tracked stock. Get browser notifications when your target price is hit. No sign-up required.",
 };

@@ -10,7 +10,7 @@ export const revalidate = 65;
 export const metadata = {
   alternates: { canonical: canonicalUrl("/watchlist") },
   robots: { index: false, follow: true },
-  title: "Watchlist — StockoMeter",
+  title: "Watchlist",
 };
 
 export default async function WatchlistPage() {

@@ -11,7 +11,9 @@ const BROWSE_SIZE = Number(process.env.STOCKOMETER_STOCKS_PAGE_SIZE ?? 250);
 
 export const metadata = {
   alternates: { canonical: canonicalUrl("/stocks") },
-  title: "Stocks — StockoMeter",
+  title: "Stocks",
+  description:
+    "Browse thousands of stocks with their latest price, daily change and volume, and open any ticker for its chart, key stats and company details.",
 };
 
 export default async function StocksPage() {

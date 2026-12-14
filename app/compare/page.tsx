@@ -4,7 +4,7 @@ import { ComparePicker } from "@/components/compare-picker";
 
 export const metadata = {
   alternates: { canonical: canonicalUrl("/compare") },
-  title: "Compare Stocks — StockoMeter",
+  title: "Compare Stocks",
   description:
     "Compare any two or more stocks side by side: price, change, volume, 90-day performance.",
 };

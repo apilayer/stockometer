@@ -12,7 +12,7 @@ export const revalidate = 65;
 
 export const metadata = {
   alternates: { canonical: canonicalUrl("/portfolio") },
-  title: "Portfolio Tracker — StockoMeter",
+  title: "Portfolio Tracker",
   description:
     "Track your stock portfolio in real time. Login-free, stored in your browser. Add holdings, see total value, daily P&L, and allocation.",
 };

@@ -149,7 +149,7 @@ export async function generateMetadata({
   const title =
     bits.length > 0
       ? `${bits.join(" · ")} — Stock Screener · StockoMeter`
-      : "Stock Screener — StockoMeter";
+      : "Stock Screener";
 
   return {
     title,

@@ -12,7 +12,7 @@ export const revalidate = 65;
 
 export const metadata = {
   alternates: { canonical: canonicalUrl("/dividends") },
-  title: "Dividend Calendar — StockoMeter",
+  title: "Dividend Calendar",
   description:
     "See dividend yields, annual payouts, and estimated ex-dividend dates for 38 US stocks. Find the best dividend stocks to buy.",
 };

@@ -6,7 +6,7 @@ import { TickerIcon } from "@/components/ticker-icon";
 
 export const metadata = {
   alternates: { canonical: canonicalUrl("/earnings") },
-  title: "Earnings Calendar — StockoMeter",
+  title: "Earnings Calendar",
   description:
     "Estimated earnings dates for major US stocks. See which companies report this month and plan your trading around earnings season.",
 };

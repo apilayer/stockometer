@@ -13,7 +13,9 @@ export const revalidate = 65;
 
 export const metadata = {
   alternates: { canonical: canonicalUrl("/markets/sectors") },
-  title: "Sectors — StockoMeter",
+  title: "Sector Performance and Heatmap",
+  description:
+    "How each stock market sector is moving today: sector performance, a heatmap of the biggest companies, and the leaders and laggards in each sector.",
 };
 
 export default async function MarketsSectorsPage() {
@@ -42,7 +44,7 @@ export default async function MarketsSectorsPage() {
       {!error && sectors.length > 0 && (
         <section className="space-y-4">
           <div>
-            <h2 className="text-xl font-semibold">Sector Performance</h2>
+            <h1 className="text-xl font-semibold">Sector Performance</h1>
             <p className="text-sm text-(--color-text-muted) max-w-3xl">
               Today&apos;s performance grouped by sector — sorted by average
               change. The heatmap below the cards shows every ticker as a tile

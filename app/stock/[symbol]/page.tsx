@@ -30,7 +30,12 @@ export async function generateMetadata({
   params: Promise<{ symbol: string }>;
 }) {
   const { symbol } = await params;
-  return { alternates: { canonical: canonicalUrl(`/stock/${symbol.toUpperCase()}`) } };
+  const s = symbol.toUpperCase();
+  return {
+    title: `${s} Stock Price, Chart and Key Stats`,
+    description: `${s} stock price today, with an intraday and historical chart, daily range, volume, key stats and how ${s} compares with its sector.`,
+    alternates: { canonical: canonicalUrl(`/stock/${s}`) },
+  };
 }
 
 export default async function StockPage({

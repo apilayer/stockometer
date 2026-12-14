@@ -11,7 +11,9 @@ export const revalidate = 65;
 
 export const metadata = {
   alternates: { canonical: canonicalUrl("/sectors") },
-  title: "Sectors — StockoMeter",
+  title: "Stock Market Sectors",
+  description:
+    "Browse the stock market by sector, from technology and healthcare to energy and financials, with the largest companies in each and how they are trading.",
 };
 
 export default async function SectorsPage() {

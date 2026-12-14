@@ -12,7 +12,9 @@ export const revalidate = 65;
 
 export const metadata = {
   alternates: { canonical: canonicalUrl("/markets/trading-data") },
-  title: "Trading Data — StockoMeter",
+  title: "Trading Data",
+  description:
+    "Today's most active stocks by volume, with price, change and trading volume for the busiest tickers on US exchanges, from the Marketstack API.",
 };
 
 export default async function TradingDataPage() {
