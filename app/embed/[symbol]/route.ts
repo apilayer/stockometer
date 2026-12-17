@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
+import { withApiLogging } from "@/lib/logger";
 import { fetchLatestEod } from "@/lib/marketstack";
 import { STOCKS_BY_SYMBOL } from "@/lib/stocks";
 import { changePercent } from "@/lib/format";
 import { SITE_URL } from "@/lib/site";
 
-export async function GET(
+export const GET = withApiLogging("GET /embed/[symbol]", async (
   req: NextRequest,
   { params }: { params: Promise<{ symbol: string }> },
-) {
+) => {
   const { symbol: raw } = await params;
   const symbol = raw.toUpperCase().replace(/[^A-Z.]/g, "").slice(0, 10);
   const theme = req.nextUrl.searchParams.get("theme") === "light" ? "light" : "dark";
@@ -145,7 +146,7 @@ export async function GET(
       "X-Frame-Options": "ALLOWALL",
     },
   });
-}
+});
 
 function escapeHtml(s: string): string {
   return s

@@ -1,4 +1,5 @@
 import "server-only";
+import { loggedFetch } from "./logger";
 
 const BASE = "https://api.marketstack.com/v2";
 
@@ -60,7 +61,7 @@ async function callMarketstack<T>(
   url.searchParams.set("access_key", getKey());
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
 
-  const res = await fetch(url, {
+  const res = await loggedFetch(`upstream:marketstack ${path}`, url, {
     next: { revalidate, tags: ["marketstack"] },
   });
 
